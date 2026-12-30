@@ -9,11 +9,16 @@ ENTRY = "Sorry I'm late — the 8:10 drove right past my stop, I chased it four 
 
 
 def main():
-    print(ENTRY)
+    entry = ENTRY.strip()
+    # One sentence, 150 chars: canonical excuse + 8:10 + four-block chase.
+    if not entry or len(entry) > 200 or entry.count(".") != 1:
+        print("warning: entry shape unexpected:", len(entry))
+    print(entry)
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY + "\n")
+            f.write(entry + "\n")
+        os.chmod("/output/entry.txt", 0o644)
     except Exception as exc:
         print("entry printed above; file write skipped:", exc)
 
